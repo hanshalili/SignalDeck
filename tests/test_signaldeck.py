@@ -325,21 +325,21 @@ class TestTransform:
         insert_stock_prices(rows)
 
     def test_moving_average(self):
-        from pipeline.transform import _moving_average
+        from pipeline.transform import _sma
         prices = list(range(1, 11))
-        assert _moving_average(prices, 5) == pytest.approx(8.0)
-        assert _moving_average(prices, 3) == pytest.approx(9.0)
+        assert _sma(prices, 5) == pytest.approx(8.0)
+        assert _sma(prices, 3) == pytest.approx(9.0)
 
     def test_moving_average_insufficient_data(self):
-        from pipeline.transform import _moving_average
-        assert _moving_average([1.0, 2.0], 5) is None
+        from pipeline.transform import _sma
+        assert _sma([1.0, 2.0], 5) is None
 
     def test_compute_volatility(self):
-        from pipeline.transform import _compute_volatility
+        from pipeline.transform import _volatility
         prices = [100.0, 102.0, 101.0, 103.0, 100.0, 102.0, 104.0,
                   101.0, 103.0, 105.0, 102.0, 100.0, 103.0, 101.0,
                   104.0, 102.0, 105.0, 103.0, 101.0, 104.0, 102.0]
-        vol = _compute_volatility(prices)
+        vol = _volatility(prices)
         assert vol is not None
         assert vol > 0
 

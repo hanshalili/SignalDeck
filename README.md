@@ -1,6 +1,8 @@
 # SignalDeck AI
 
-> Production-grade market intelligence platform that ingests multi-source financial data into BigQuery via a GCS raw zone, builds curated dbt mart models, runs LLM + ReAct agent analysis, and surfaces everything through an interactive Streamlit dashboard — orchestrated end-to-end with Apache Airflow.
+A stock research dashboard. It gathers prices, news, social posts and company figures, then an AI agent writes a structured summary for each company. It runs on built-in sample data, so you can try it without any API keys.
+
+> A learning project. Its signals are not investment advice.
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 [![Airflow](https://img.shields.io/badge/Airflow-2.9-017cee.svg)](https://airflow.apache.org/)
@@ -8,7 +10,7 @@
 [![BigQuery](https://img.shields.io/badge/BigQuery-GCP-4285F4.svg)](https://cloud.google.com/bigquery)
 [![LangChain](https://img.shields.io/badge/LangChain-ReAct_Agent-1C3C3C.svg)](https://langchain.com/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B.svg)](https://streamlit.io/)
-[![Tests](https://img.shields.io/badge/tests-55_passing-brightgreen.svg)](#testing)
+[![Tests](https://img.shields.io/badge/tests-53_passing-brightgreen.svg)](#testing)
 
 ---
 
@@ -21,7 +23,7 @@
 | **Cloud / GCP** | BigQuery dataset design, TIME_PARTITIONING, CLUSTER BY, named query parameters, GCS NDJSON archive |
 | **AI / LLM Engineering** | Structured prompt design, enum-validated JSON output, OpenAI + Anthropic support, LangChain ReAct agent with 3 custom tools |
 | **Software Engineering** | Adapter pattern (SQLite dev / BigQuery prod), retry with exponential backoff, parameterised SQL, AST-safe expression eval |
-| **Testing** | 55 isolated tests across 9 classes — zero API keys required; deterministic seeded mocks enable exact-value assertions |
+| **Testing** | 53 isolated tests across 9 classes — zero API keys required; deterministic seeded mocks enable exact-value assertions |
 
 ---
 
@@ -131,7 +133,7 @@ graph TD
 | **Orchestration** | Apache Airflow 2.9 | Weekday DAG: init → ingest → transform → dbt → LLM → agent |
 | **Dashboard** | Streamlit, Plotly | 7 tabs: chart, AI, social, fundamentals, compare, events, raw |
 | **Dev** | Docker Compose, Makefile | One-command local stack |
-| **Testing** | pytest, pytest-mock | 55 isolated tests, zero API keys required |
+| **Testing** | pytest, pytest-mock | 53 isolated tests, zero API keys required |
 | **Logging** | Loguru | Dual-sink: coloured stderr + rotating file (14-day retention) |
 
 ---
@@ -264,11 +266,11 @@ python run_pipeline.py --steps llm agent --ticker AAPL NVDA MSFT
 ## Testing
 
 ```bash
-make test          # 55 tests
+make test          # 53 tests
 pytest tests/ -v   # verbose
 ```
 
-- **55 tests, 9 classes** — all pass with zero API keys
+- **53 tests, 9 classes** — all pass with zero API keys
 - Fully isolated: `autouse` fixture redirects `SQLITE_DB_PATH` to a temp file per test
 - Deterministic mocks (seeded GBM prices, seeded Gaussian social signals, UUID-v5 article IDs) allow exact-value assertions
 
@@ -305,7 +307,7 @@ SignalDeck/
 ├── dags/
 │   └── signaldeck_dag.py        # Airflow DAG: init > ingest > transform > dbt > LLM > agent
 ├── tests/
-│   └── test_signaldeck.py       # 55 tests, 9 classes
+│   └── test_signaldeck.py       # 53 tests, 9 classes
 ├── docker-compose.yml
 ├── Dockerfile
 ├── Makefile
