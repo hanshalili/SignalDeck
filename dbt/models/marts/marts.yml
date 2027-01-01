@@ -1,0 +1,24 @@
+models:
+  - name: company_performance
+    description: One row for each company and trading day, with the indicators and the signals
+    columns:
+      - name: signal
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [buy, hold, sell]
+      - name: agent_action
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [BUY, HOLD, SELL]
+  - name: volatility_analysis
+    description: How much each price swings, its Bollinger bands and its place within the sector
+  - name: catalyst_tracking
+    description: Days on which something stood out, and what the price did next
+    columns:
+      - name: event_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [big move, heavy trading, good headline, bad headline]

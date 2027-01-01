@@ -1,0 +1,31 @@
+# The tables that the pipeline writes. signaldeck/storage/tables.py lists their columns.
+sources:
+  - name: signaldeck
+    schema: "{{ target.schema }}"
+    tables:
+      - name: stock_prices
+      - name: news_articles
+        columns:
+          - name: article_id
+            data_tests: [not_null, unique]
+      - name: sentiment_scores
+        columns:
+          - name: article_id
+            data_tests: [not_null, unique]
+      - name: processed_features
+      - name: signal_history
+        columns:
+          - name: signal_id
+            data_tests: [not_null, unique]
+      - name: llm_analysis
+        columns:
+          - name: analysis_id
+            data_tests: [not_null, unique]
+      - name: agent_recommendations
+        columns:
+          - name: rec_id
+            data_tests: [not_null, unique]
+      - name: fundamentals
+        columns:
+          - name: ticker
+            data_tests: [not_null, unique]
