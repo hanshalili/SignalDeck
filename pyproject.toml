@@ -1,26 +1,50 @@
-[build-system]
-requires = ["setuptools>=68", "wheel"]
-build-backend = "setuptools.backends.legacy:build"
-
 [project]
-name = "signaldeck-ai"
+name = "signaldeck"
 version = "1.0.0"
-description = "SignalDeck AI: Intelligent Market Analysis System"
+description = "Daily stock signals from prices, news, social posts and company figures"
 readme = "README.md"
-requires-python = ">=3.10"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+  "langchain>=1.7",
+  "langchain-anthropic>=1.9",
+  "langchain-openai>=1.8",
+  "loguru>=0.7",
+  "pandas>=3.1",
+  "plotly>=7.3",
+  "pydantic>=2.14",
+  "python-dotenv>=1.0",
+  "requests>=2.32",
+  "rich>=14",
+  "streamlit>=1.69",
+  "tenacity>=9",
+  "vadersentiment>=3.3",
+]
+
+[project.optional-dependencies]
+airflow = ["apache-airflow>=3.4,<4"]
+warehouse = ["dbt-bigquery>=1.12", "google-cloud-bigquery>=3.40", "google-cloud-storage>=3.10"]
+
+[project.scripts]
+signaldeck = "signaldeck.__main__:main"
+
+[dependency-groups]
+dev = [
+    "dbt-duckdb>=1.12.0",
+    "pytest>=9",
+    "responses>=0.26.3",
+    "ruff>=0.17",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-v --tb=short -p no:warnings"
-log_cli = true
-log_cli_level = "INFO"
-log_cli_format = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
-log_cli_date_format = "%Y-%m-%d %H:%M:%S"
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
 
-[tool.mypy]
-python_version = "3.10"
-ignore_missing_imports = true
+[tool.ruff.lint]
+select = ["B", "C4", "E", "F", "I", "PT", "RET", "RUF", "SIM", "UP"]
