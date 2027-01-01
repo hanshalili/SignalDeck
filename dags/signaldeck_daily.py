@@ -1,6 +1,6 @@
 """The pipeline as an Airflow schedule: every weekday at 20:00 in New York, after the market closes.
 
-The steps run one after another, because a free Alpha Vantage key allows one request a second. A
+Runs and steps follow one another, because a free Alpha Vantage key allows one request a second. A
 step that fails does not stop the ones after it, which then work with what is already stored.
 """
 
@@ -41,6 +41,7 @@ def report_failure() -> None:
     schedule="0 20 * * 1-5",
     start_date=datetime(2026, 1, 1, tzinfo=ZoneInfo("America/New_York")),
     catchup=False,
+    max_active_runs=1,
     default_args={"retries": 1, "retry_delay": timedelta(minutes=10)},
 )
 def signaldeck_daily() -> None:
