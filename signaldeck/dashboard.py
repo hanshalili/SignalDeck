@@ -1,7 +1,7 @@
 """The dashboard. Start it with: streamlit run signaldeck/dashboard.py"""
 
 import json
-from datetime import UTC, datetime, timedelta
+from datetime import timedelta
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -33,14 +33,14 @@ def newest(table: str, ticker: str) -> dict:
 
 
 def prices(ticker: str, days: int) -> pd.DataFrame:
-    """The last so many calendar days, oldest first, with the averages a chart needs."""
+    """The last so many calendar days that are stored, oldest first, with their averages."""
     table = read("stock_prices", ticker, limit=days + 60)
     if table.empty:
         return table
     table = table.sort_values("date").assign(date=lambda t: pd.to_datetime(t["date"]))
     table["average_20"] = table["close"].rolling(20).mean()
     table["average_50"] = table["close"].rolling(50).mean()
-    first = pd.Timestamp(datetime.now(UTC).date() - timedelta(days=days))
+    first = table["date"].max() - timedelta(days=days)
     return table[table["date"] >= first]
 
 
